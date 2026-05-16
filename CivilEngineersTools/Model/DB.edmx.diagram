@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="8c72f86a094041e289827c1e8bcd66e7" Name="Diagram1">
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.sysdiagrams" Width="1.5" PointX="9.75" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.КатегорияСтатьи" Width="1.5" PointX="3" PointY="14" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.КатегорияТовара" Width="1.5" PointX="8.75" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.Материал" Width="1.5" PointX="8.75" PointY="19.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.Пользователь" Width="1.5" PointX="3" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.Поставщик" Width="1.5" PointX="8.75" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.Проект" Width="1.5" PointX="6" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.Роль" Width="1.5" PointX="0.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.Склад" Width="1.5" PointX="3" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.СодержимоеСклада" Width="1.5" PointX="13.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.СписокСкладов" Width="1.5" PointX="11.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.СписокФайлов" Width="1.5" PointX="7.5" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.Статья" Width="1.5" PointX="5.25" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.ТипФайла" Width="1.5" PointX="3" PointY="17" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.Товар" Width="1.5" PointX="11" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.УчастникиПроекта" Width="1.5" PointX="8.25" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.УчастникиСклада" Width="1.5" PointX="5.25" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.Файл" Width="1.5" PointX="5.25" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CivilEngineersToolsModel.ФайлыСтатьи" Width="1.5" PointX="7.5" PointY="12.875" IsExpanded="true" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_Статья_КатегорияСтатьи" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_Товар_КатегорияТовара" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_Товар_Материал" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_Пользователь_Роль" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_Статья_Пользователь" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_УчастникиПроекта_Пользователь" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_УчастникиСклада_Пользователь" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_Файл_Пользователь" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_Товар_Поставщик" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_СписокСкладов_Проект" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_СписокФайлов_Проект" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_УчастникиПроекта_Проект" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_СодержимоеСклада_Склад" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_СписокСкладов_Склад" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_УчастникиСклада_Склад" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_СодержимоеСклада_Товар" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_СписокФайлов_Файл" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_ФайлыСтатьи_Статья" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_Файл_ТипФайла" ManuallyRouted="false" />
+        <AssociationConnector Association="CivilEngineersToolsModel.FK_ФайлыСтатьи_Файл" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

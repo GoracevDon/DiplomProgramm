@@ -1,0 +1,35 @@
+﻿<Window x:Class="CivilEngineersTools.ExcelEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Табличный модуль (Excel)" Height="700" Width="1100"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="#3E4041">
+            <Grid Margin="10,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Табличный редактор (Excel Online)" 
+                           Foreground="White" VerticalAlignment="Center" FontSize="14"/>
+
+                <Button Grid.Column="1" Content="✕" Background="#EB6E03" Foreground="White" 
+                        BorderThickness="0" Width="30" Height="28" Cursor="Hand" 
+                        Click="BtnClose_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- WebView2 для Excel Online -->
+        <wv2:WebView2 x:Name="webView" Grid.Row="1" Margin="2"/>
+    </Grid>
+</Window>

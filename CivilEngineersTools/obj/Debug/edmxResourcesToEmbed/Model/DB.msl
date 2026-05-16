@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Хранилище CivilEngineersToolsModelContainer" CdmEntityContainer="CivilEngineersToolsEntities">
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.sysdiagrams">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="КатегорияСтатьи">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.КатегорияСтатьи">
+        <MappingFragment StoreEntitySet="КатегорияСтатьи">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Название" ColumnName="Название" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="КатегорияТовара">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.КатегорияТовара">
+        <MappingFragment StoreEntitySet="КатегорияТовара">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Название" ColumnName="Название" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Материал">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.Материал">
+        <MappingFragment StoreEntitySet="Материал">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Название" ColumnName="Название" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Пользователь">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.Пользователь">
+        <MappingFragment StoreEntitySet="Пользователь">
+          <ScalarProperty Name="Номер" ColumnName="Номер" />
+          <ScalarProperty Name="Почта" ColumnName="Почта" />
+          <ScalarProperty Name="Фамилия" ColumnName="Фамилия" />
+          <ScalarProperty Name="Имя" ColumnName="Имя" />
+          <ScalarProperty Name="Отчество" ColumnName="Отчество" />
+          <ScalarProperty Name="Дата_регистрации" ColumnName="Дата регистрации" />
+          <ScalarProperty Name="Описание" ColumnName="Описание" />
+          <ScalarProperty Name="Код_роли" ColumnName="Код роли" />
+          <ScalarProperty Name="Пароль" ColumnName="Пароль" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Поставщик">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.Поставщик">
+        <MappingFragment StoreEntitySet="Поставщик">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Название" ColumnName="Название" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Проект">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.Проект">
+        <MappingFragment StoreEntitySet="Проект">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Название" ColumnName="Название" />
+          <ScalarProperty Name="Описание" ColumnName="Описание" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Роль">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.Роль">
+        <MappingFragment StoreEntitySet="Роль">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Название" ColumnName="Название" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Склад">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.Склад">
+        <MappingFragment StoreEntitySet="Склад">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Описание" ColumnName="Описание" />
+          <ScalarProperty Name="Название" ColumnName="Название" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="СодержимоеСклада">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.СодержимоеСклада">
+        <MappingFragment StoreEntitySet="СодержимоеСклада">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Артикул_товара" ColumnName="Артикул товара" />
+          <ScalarProperty Name="Код_склада" ColumnName="Код склада" />
+          <ScalarProperty Name="Количество" ColumnName="Количество" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="СписокСкладов">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.СписокСкладов">
+        <MappingFragment StoreEntitySet="СписокСкладов">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Код_проекта" ColumnName="Код проекта" />
+          <ScalarProperty Name="Код_склада" ColumnName="Код склада" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="СписокФайлов">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.СписокФайлов">
+        <MappingFragment StoreEntitySet="СписокФайлов">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Код_проекта" ColumnName="Код проекта" />
+          <ScalarProperty Name="Код_файла" ColumnName="Код файла" />
+          <ScalarProperty Name="Дата_добавления" ColumnName="Дата добавления" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Статья">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.Статья">
+        <MappingFragment StoreEntitySet="Статья">
+          <ScalarProperty Name="Название" ColumnName="Название" />
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Номер_пользователя" ColumnName="Номер пользователя" />
+          <ScalarProperty Name="Код_категории" ColumnName="Код категории" />
+          <ScalarProperty Name="Содержимое" ColumnName="Содержимое" />
+          <ScalarProperty Name="Описание" ColumnName="Описание" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ТипФайла">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.ТипФайла">
+        <MappingFragment StoreEntitySet="ТипФайла">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Название" ColumnName="Название" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Товар">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.Товар">
+        <MappingFragment StoreEntitySet="Товар">
+          <ScalarProperty Name="Артикул" ColumnName="Артикул" />
+          <ScalarProperty Name="Код_категории" ColumnName="Код категории" />
+          <ScalarProperty Name="Код_поставщика" ColumnName="Код поставщика" />
+          <ScalarProperty Name="Код_материала" ColumnName="Код материала" />
+          <ScalarProperty Name="Название" ColumnName="Название" />
+          <ScalarProperty Name="Цена" ColumnName="Цена" />
+          <ScalarProperty Name="Вес" ColumnName="Вес" />
+          <ScalarProperty Name="Описание" ColumnName="Описание" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="УчастникиПроекта">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.УчастникиПроекта">
+        <MappingFragment StoreEntitySet="УчастникиПроекта">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Код_проекта" ColumnName="Код проекта" />
+          <ScalarProperty Name="Номер_пользователя" ColumnName="Номер пользователя" />
+          <ScalarProperty Name="Уровень_доступа" ColumnName="Уровень доступа" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="УчастникиСклада">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.УчастникиСклада">
+        <MappingFragment StoreEntitySet="УчастникиСклада">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Номер_пользователя" ColumnName="Номер пользователя" />
+          <ScalarProperty Name="Код_склада" ColumnName="Код склада" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Файл">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.Файл">
+        <MappingFragment StoreEntitySet="Файл">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Код_типа" ColumnName="Код типа" />
+          <ScalarProperty Name="Номер_пользователя" ColumnName="Номер пользователя" />
+          <ScalarProperty Name="Дата_создания" ColumnName="Дата создания" />
+          <ScalarProperty Name="Расширение" ColumnName="Расширение" />
+          <ScalarProperty Name="Данные" ColumnName="Данные" />
+          <ScalarProperty Name="Название" ColumnName="Название" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ФайлыСтатьи">
+      <EntityTypeMapping TypeName="CivilEngineersToolsModel.ФайлыСтатьи">
+        <MappingFragment StoreEntitySet="ФайлыСтатьи">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Код_файла" ColumnName="Код файла" />
+          <ScalarProperty Name="Код_статьи" ColumnName="Код статьи" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="Хранилище CivilEngineersToolsModel.sp_alterdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="Хранилище CivilEngineersToolsModel.sp_creatediagram" />
+    <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="Хранилище CivilEngineersToolsModel.sp_dropdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="Хранилище CivilEngineersToolsModel.sp_helpdiagramdefinition">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="CivilEngineersToolsModel.sp_helpdiagramdefinition_Result">
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="Хранилище CivilEngineersToolsModel.sp_helpdiagrams">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="CivilEngineersToolsModel.sp_helpdiagrams_Result">
+          <ScalarProperty Name="Database" ColumnName="Database" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Owner" ColumnName="Owner" />
+          <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="Хранилище CivilEngineersToolsModel.sp_renamediagram" />
+    <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="Хранилище CivilEngineersToolsModel.sp_upgraddiagrams" />
+  </EntityContainerMapping>
+</Mapping>

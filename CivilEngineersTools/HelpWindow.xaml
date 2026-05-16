@@ -1,0 +1,103 @@
+﻿<Window x:Class="CivilEngineersTools.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Помощь" Height="582" Width="800"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF"
+        MinHeight="500" MinWidth="700">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Помощь" FontSize="18" FontWeight="Bold" 
+                   Foreground="#3E4041" Margin="0,0,0,15"/>
+
+        <!-- Вопросы и ответы -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,0,10">
+
+                <!-- Вопрос 1 -->
+                <Expander Header="❓ Как начать работу с программой?" Margin="0,5">
+                    <TextBlock Text="1. Зарегистрируйтесь или войдите под своим номером телефона и паролем.&#x0a;2. В главном меню выберите нужный раздел: Инструменты или Проекты.&#x0a;3. Для создания проекта нажмите 'Создать проект' в разделе 'Проекты'.&#x0a;4. Для выполнения расчётов перейдите в раздел 'Расчётный модуль'." 
+                               TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+
+                <!-- Вопрос 2 -->
+                <Expander Header="❓ Как создать проект и пригласить участников?" Margin="0,5">
+                    <TextBlock Text="1. В разделе 'Проекты' нажмите 'Создать проект'.&#x0a;2. Укажите название и описание проекта.&#x0a;3. Откройте созданный проект и нажмите 'Участники'.&#x0a;4. Нажмите 'Добавить' и найдите пользователя по номеру телефона или ФИО.&#x0a;5. Назначьте уровень доступа (1-10)." 
+                               TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+
+                <!-- Вопрос 3 -->
+                <Expander Header="❓ Как выполнить инженерный расчёт?" Margin="0,5">
+                    <TextBlock Text="1. В главном меню нажмите 'Расчётный модуль'.&#x0a;2. Выберите категорию расчета (геометрические, конструктивные и т.д.).&#x0a;3. Выберите конкретный расчёт из списка.&#x0a;4. Введите исходные параметры.&#x0a;5. Нажмите 'Рассчитать'. Результат можно сохранить в файл." 
+                               TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+
+                <!-- Вопрос 4 -->
+                <Expander Header="❓ Как работать с нормативно-справочной базой?" Margin="0,5">
+                    <TextBlock Text="1. В главном меню нажмите 'НСБ'.&#x0a;2. Выберите категорию статей (ГОСТ, СП, СНиП и т.д.).&#x0a;3. Для просмотра статьи нажмите на её название.&#x0a;4. Для скачивания прикреплённого файла нажмите 'Скачать'.&#x0a;5. Администратор может добавлять и редактировать статьи." 
+                               TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+
+                <!-- Вопрос 5 -->
+                <Expander Header="❓ Как прикрепить файл к проекту?" Margin="0,5">
+                    <TextBlock Text="1. Откройте проект.&#x0a;2. Нажмите кнопку 'Файлы' в правом верхнем углу.&#x0a;3. Нажмите 'Прикрепить файл'.&#x0a;4. Выберите файл из базы данных.&#x0a;5. Файл будет привязан к проекту и станет доступен всем участникам." 
+                               TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+
+                <!-- Вопрос 6 -->
+                <Expander Header="❓ Как подключить склад к проекту?" Margin="0,5">
+                    <TextBlock Text="1. Откройте проект.&#x0a;2. Нажмите кнопку 'Склады' в правом верхнем углу.&#x0a;3. Нажмите 'Подключить склад'.&#x0a;4. Выберите склад из списка.&#x0a;5. Система будет учитывать остатки при расчёте потребности к заказу." 
+                               TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+
+                <!-- Вопрос 7 -->
+                <Expander Header="❓ Что такое уровни доступа?" Margin="0,5">
+                    <TextBlock Text="• Уровень 4 — Владелец (полный access)&#x0a;• Уровень 3 — Главный редактор (всё, кроме управления участниками)&#x0a;• Уровень 2 — Редактор (создание/изменение документов)&#x0a;• Уровень 1 — Гость (только просмотр)" 
+                                TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+
+                <!-- Вопрос 8 -->
+                <Expander Header="❓ Как экспортировать документацию проекта?" Margin="0,5">
+                    <TextBlock Text="1. Откройте проект.&#x0a;2. Нажмите кнопку 'Экспорт документации'.&#x0a;3. Выберите формат: JSON (для программы) или TXT (для просмотра).&#x0a;4. Выберите папку для сохранения.&#x0a;5. Все документы проекта будут экспортированы в выбранную папку." 
+                               TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+
+                <!-- Вопрос 9 -->
+                <Expander Header="❓ Как изменить личные данные или пароль?" Margin="0,5">
+                    <TextBlock Text="1. В главном меню нажмите на свою фамилию в правом верхнем углу.&#x0a;2. Перейдите на вкладку 'Личные данные' для редактирования ФИО и описания.&#x0a;3. Перейдите на вкладку 'Безопасность' для смены пароля или привязки почты." 
+                               TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+
+                <!-- Вопрос 10 -->
+                <Expander Header="❓ Что делать, если расчёт не выполняется?" Margin="0,5">
+                    <TextBlock Text="1. Проверьте, что все поля ввода заполнены.&#x0a;2. Убедитесь, что значения введены корректно (числа, а не текст).&#x0a;3. Проверьте подключение к базе данных.&#x0a;4. Если ошибка повторяется, обратитесь к администратору." 
+                               TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+
+                <!-- Вопрос 11 -->
+                <Expander Header="❓ Как открыть Word, Excel или Project в программе?" Margin="0,5">
+                    <TextBlock Text="Программа использует встроенные веб-версии Microsoft Office через WebView2.&#x0a;1. Нажмите 'Текстовый модуль' для работы с Word Online.&#x0a;2. Нажмите 'Табличный модуль' для работы с Excel Online.&#x0a;3. Нажмите 'Календарный модуль' для работы с Project Online или альтернативами.&#x0a;4. Требуется подключение к интернету." 
+                               TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+
+                <!-- Вопрос 12 -->
+                <Expander Header="❓ Как связаться с разработчиком?" Margin="0,5">
+                    <TextBlock Text="При возникновении вопросов или предложений вы можете обратиться к разработчику:&#x0a;• Email: support@civilengineertools.ru&#x0a;• Телефон: +7 (000) 000-00-00" 
+                               TextWrapping="Wrap" Margin="10" Foreground="#3E4041"/>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопка закрыть -->
+        <Button Grid.Row="2" Content="Закрыть" Width="100" Height="35"
+                Background="#EB6E03" Foreground="White" BorderThickness="0"
+                Cursor="Hand" Click="BtnClose_Click" Margin="0,15,0,0"
+                HorizontalAlignment="Center"/>
+    </Grid>
+</Window>

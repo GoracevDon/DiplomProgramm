@@ -1,0 +1,35 @@
+﻿<Window x:Class="CivilEngineersTools.CalendarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Календарный модуль" Height="700" Width="1100"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="#3E4041" Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Выбор инструмента:" Foreground="White" 
+                           VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox x:Name="cmbTools" Width="200" Height="30" 
+                          Background="White" SelectionChanged="CmbTools_SelectionChanged">
+                    <ComboBoxItem Content="Microsoft Project Online" Tag="https://project.microsoft.com/"/>
+                    <ComboBoxItem Content="OpenProject" Tag="https://www.openproject.org/"/>
+                    <ComboBoxItem Content="ProjectLibre" Tag="https://www.projectlibre.com/"/>
+                </ComboBox>
+                <Button Content="✕" Background="#EB6E03" Foreground="White" 
+                        BorderThickness="0" Width="30" Height="30" Cursor="Hand" 
+                        Click="BtnClose_Click" Margin="10,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- WebView2 -->
+        <wv2:WebView2 x:Name="webView" Grid.Row="1" Margin="2"/>
+    </Grid>
+</Window>

@@ -1,0 +1,85 @@
+﻿<Window x:Class="CivilEngineersTools.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация" Height="590" Width="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#FFFFFF">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="30" Height="485">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Регистрация нового пользователя" 
+                       FontSize="18" FontWeight="Bold" 
+                       Foreground="#3E4041" TextAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <StackPanel Grid.Row="1" Margin="0,0,0,10">
+                <TextBlock Text="Номер телефона *" Foreground="#3E4041" Margin="0,0,0,3"/>
+                <TextBox x:Name="txtPhone" Height="30" BorderBrush="#3E4041" BorderThickness="1" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                <TextBlock Text="Пароль *" Foreground="#3E4041" Margin="0,0,0,3"/>
+                <PasswordBox x:Name="txtPassword" Height="30" BorderBrush="#3E4041" BorderThickness="1" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Margin="0,0,0,10">
+                <TextBlock Text="Подтверждение пароля *" Foreground="#3E4041" Margin="0,0,0,3"/>
+                <PasswordBox x:Name="txtConfirmPassword" Height="30" BorderBrush="#3E4041" BorderThickness="1" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="4" Margin="0,0,0,10">
+                <TextBlock Text="Фамилия *" Foreground="#3E4041" Margin="0,0,0,3"/>
+                <TextBox x:Name="txtLastName" Height="30" BorderBrush="#3E4041" BorderThickness="1" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="5" Margin="0,0,0,10">
+                <TextBlock Text="Имя *" Foreground="#3E4041" Margin="0,0,0,3"/>
+                <TextBox x:Name="txtFirstName" Height="30" BorderBrush="#3E4041" BorderThickness="1" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="6" Margin="0,0,0,10">
+                <TextBlock Text="Отчество" Foreground="#3E4041" Margin="0,0,0,3"/>
+                <TextBox x:Name="txtMiddleName" Height="30" BorderBrush="#3E4041" BorderThickness="1" Padding="8"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="7" Margin="0,0,0,15">
+                <TextBlock Text="Email" Foreground="#3E4041" Margin="0,0,0,3"/>
+                <TextBox x:Name="txtEmail" Height="30" BorderBrush="#3E4041" BorderThickness="1" Padding="8"/>
+            </StackPanel>
+
+            <WrapPanel Grid.Row="8" HorizontalAlignment="Center" Margin="0,21,0,-37">
+                <Button Content="Зарегистрироваться" Width="140" Height="35"
+                        Background="#EB6E03" Foreground="White" BorderThickness="0" Cursor="Hand"
+                        Margin="0,0,10,0" Click="BtnRegister_Click"/>
+                <Button Content="Отмена" Width="100" Height="35"
+                        Background="#3E4041" Foreground="White" BorderThickness="0" Cursor="Hand"
+                        Click="BtnCancel_Click"/>
+            </WrapPanel>
+
+            <TextBlock x:Name="txtError" Grid.Row="8" Text="" Foreground="Red" 
+                       TextAlignment="Center" FontSize="12" Margin="0,0,0,42" RenderTransformOrigin="0.5,0.5">
+                <TextBlock.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform ScaleY="-1"/>
+                        <SkewTransform/>
+                        <RotateTransform/>
+                        <TranslateTransform/>
+                    </TransformGroup>
+                </TextBlock.RenderTransform>
+            </TextBlock>
+        </Grid>
+    </ScrollViewer>
+</Window>

@@ -1,0 +1,21 @@
+2026/05/14-00:39:30.176 4140 Reusing MANIFEST D:\Диплом\Прототипы\Прототип 6\CivilEngineersTools\CivilEngineersTools\bin\Debug\CivilEngineersTools.exe.WebView2\EBWebView\Default\WebStorage\1\IndexedDB\indexeddb.leveldb/MANIFEST-000001
+2026/05/14-00:39:30.176 4140 Recovering log #4
+2026/05/14-00:39:30.190 4140 Reusing old log D:\Диплом\Прототипы\Прототип 6\CivilEngineersTools\CivilEngineersTools\bin\Debug\CivilEngineersTools.exe.WebView2\EBWebView\Default\WebStorage\1\IndexedDB\indexeddb.leveldb/000004.log 
+2026/05/14-00:41:03.714 4140 Level-0 table #8: started
+2026/05/14-00:41:03.916 4140 Level-0 table #8: 1811872 bytes OK
+2026/05/14-00:41:03.965 4140 Delete type=0 #4
+2026/05/14-00:41:04.030 4140 Compacting 1@1 + 1@2 files
+2026/05/14-00:41:04.133 4140 Generated table #9@1: 2874 keys, 1099699 bytes
+2026/05/14-00:41:04.133 4140 Compacted 1@1 + 1@2 files => 1099699 bytes
+2026/05/14-00:41:04.171 4140 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/05/14-00:41:04.171 4140 Delete type=2 #5
+2026/05/14-00:41:04.171 4140 Delete type=2 #8
+2026/05/14-00:41:04.344 4140 Level-0 table #11: started
+2026/05/14-00:41:04.566 4140 Level-0 table #11: 2014442 bytes OK
+2026/05/14-00:41:04.604 4140 Delete type=0 #7
+2026/05/14-00:41:04.807 369c Compacting 1@1 + 1@2 files
+2026/05/14-00:41:04.955 369c Generated table #12@1: 2787 keys, 1081652 bytes
+2026/05/14-00:41:04.955 369c Compacted 1@1 + 1@2 files => 1081652 bytes
+2026/05/14-00:41:05.000 369c compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/05/14-00:41:05.000 369c Delete type=2 #9
+2026/05/14-00:41:05.001 369c Delete type=2 #11

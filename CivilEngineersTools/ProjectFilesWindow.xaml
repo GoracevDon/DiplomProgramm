@@ -1,0 +1,56 @@
+﻿<Window x:Class="CivilEngineersTools.ProjectFilesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:converters="clr-namespace:CivilEngineersTools.Converters"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Файлы проекта" Height="496" Width="750"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF">
+
+    <Window.Resources>
+        <converters:IsDrawingConverter x:Key="IsDrawingConverter"/>
+    </Window.Resources>
+
+    <Grid Margin="15,15,15,32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Управление файлами проекта" FontSize="16" FontWeight="Bold" 
+                   Foreground="#3E4041" Margin="0,0,0,15"/>
+
+        <DataGrid x:Name="dgFiles" Grid.Row="1" AutoGenerateColumns="False"
+                  BorderBrush="#E0E0E0" BorderThickness="1" RowHeight="35"
+                  SelectionChanged="DgFiles_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Width="200" Binding="{Binding Файл.Название}"/>
+                <DataGridTextColumn Header="Тип" Width="100" Binding="{Binding Файл.ТипФайла.Название}"/>
+                <DataGridTextColumn Header="Расширение" Width="80" Binding="{Binding Файл.Расширение}"/>
+                <DataGridTextColumn Header="Дата добавления" Width="120" Binding="{Binding Дата_добавления, StringFormat=dd.MM.yyyy HH:mm}"/>
+                <DataGridTemplateColumn Header="Просмотр" Width="60">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="btnView" Content="👁️" Width="30" Height="25"
+                                    Background="#EB6E03" Foreground="White" BorderThickness="0"
+                                    Cursor="Hand" Click="BtnViewImage_Click" Tag="{Binding}"
+                                    IsEnabled="{Binding Файл.Код_типа, Converter={StaticResource IsDrawingConverter}}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+            <Button Content="Прикрепить файл" Width="120" Height="35"
+                    Background="#EB6E03" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnAddFile_Click" Margin="0,0,10,0"/>
+            <Button x:Name="btnRemoveFile" Content="Открепить" Width="100" Height="35"
+                    Background="#3E4041" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnRemoveFile_Click" IsEnabled="False"/>
+            <Button Content="Закрыть" Width="100" Height="35"
+                    Background="#3E4041" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnClose_Click" Margin="10,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,49 @@
+﻿<Window x:Class="CivilEngineersTools.AddEditWorkWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление работы" Height="316" Width="450"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Добавление работы" FontSize="16" FontWeight="Bold" 
+                   Foreground="#3E4041" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,15">
+            <TextBlock Text="Наименование работы *" Foreground="#3E4041" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtName" Height="35" Padding="10"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,20">
+            <TextBlock Text="Единица измерения *" Foreground="#3E4041" Margin="0,0,0,5"/>
+            <ComboBox x:Name="cmbUnit" Height="35" IsEditable="True">
+                <ComboBoxItem Content="м³"/>
+                <ComboBoxItem Content="м²"/>
+                <ComboBoxItem Content="м"/>
+                <ComboBoxItem Content="пог.м"/>
+                <ComboBoxItem Content="т"/>
+                <ComboBoxItem Content="кг"/>
+                <ComboBoxItem Content="шт"/>
+                <ComboBoxItem Content="компл"/>
+                <ComboBoxItem Content="м²·ч"/>
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Сохранить" Width="100" Height="35"
+                    Background="#EB6E03" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnSave_Click" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Width="100" Height="35"
+                    Background="#3E4041" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

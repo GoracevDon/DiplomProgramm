@@ -1,0 +1,45 @@
+﻿<Window x:Class="CivilEngineersTools.ProjectWarehousesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Склады проекта" Height="400" Width="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Подключенные склады" FontSize="16" FontWeight="Bold" 
+                   Foreground="#3E4041" Margin="0,0,0,15"/>
+
+        <DataGrid x:Name="dgWarehouses" Grid.Row="1" AutoGenerateColumns="False"
+                  BorderBrush="#E0E0E0" BorderThickness="1" RowHeight="35"
+                  SelectionChanged="DgWarehouses_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Width="200" Binding="{Binding Склад.Название}"/>
+                <DataGridTextColumn Header="Описание" Width="*" Binding="{Binding Склад.Описание}"/>
+                <DataGridTemplateColumn Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Открепить" Width="70" Height="25"
+                                    Background="#3E4041" Foreground="White" BorderThickness="0"
+                                    Cursor="Hand" Click="BtnRemoveWarehouse_Click" Tag="{Binding}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+            <Button Content="Подключить склад" Width="120" Height="35"
+                    Background="#EB6E03" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnAddWarehouse_Click" Margin="0,0,10,0"/>
+            <Button Content="Закрыть" Width="100" Height="35"
+                    Background="#3E4041" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnClose_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

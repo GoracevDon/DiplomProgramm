@@ -1,0 +1,544 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище CivilEngineersToolsModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="КатегорияСтатьи">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="КатегорияТовара">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Материал">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Пользователь">
+    <Key>
+      <PropertyRef Name="Номер" />
+    </Key>
+    <Property Name="Номер" Type="int" Nullable="false" />
+    <Property Name="Почта" Type="nvarchar" MaxLength="50" />
+    <Property Name="Фамилия" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Имя" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Отчество" Type="nvarchar" MaxLength="50" />
+    <Property Name="Дата регистрации" Type="datetime" Nullable="false" />
+    <Property Name="Описание" Type="nvarchar" MaxLength="500" />
+    <Property Name="Код роли" Type="int" Nullable="false" />
+    <Property Name="Пароль" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Поставщик">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Проект">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Описание" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Роль">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Склад">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Описание" Type="nvarchar" MaxLength="500" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="СодержимоеСклада">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Артикул товара" Type="int" Nullable="false" />
+    <Property Name="Код склада" Type="int" Nullable="false" />
+    <Property Name="Количество" Type="int" />
+  </EntityType>
+  <EntityType Name="СписокСкладов">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Код проекта" Type="int" Nullable="false" />
+    <Property Name="Код склада" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="СписокФайлов">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Код проекта" Type="int" Nullable="false" />
+    <Property Name="Код файла" Type="int" Nullable="false" />
+    <Property Name="Дата добавления" Type="datetime" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Статья">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Номер пользователя" Type="int" Nullable="false" />
+    <Property Name="Код категории" Type="int" Nullable="false" />
+    <Property Name="Содержимое" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Описание" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ТипФайла">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Товар">
+    <Key>
+      <PropertyRef Name="Артикул" />
+    </Key>
+    <Property Name="Артикул" Type="int" Nullable="false" />
+    <Property Name="Код категории" Type="int" Nullable="false" />
+    <Property Name="Код поставщика" Type="int" Nullable="false" />
+    <Property Name="Код материала" Type="int" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Цена" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="Вес" Type="int" Nullable="false" />
+    <Property Name="Описание" Type="nvarchar" MaxLength="500" Nullable="false" />
+  </EntityType>
+  <EntityType Name="УчастникиПроекта">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Код проекта" Type="int" Nullable="false" />
+    <Property Name="Номер пользователя" Type="int" Nullable="false" />
+    <Property Name="Уровень доступа" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="УчастникиСклада">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Номер пользователя" Type="int" Nullable="false" />
+    <Property Name="Код склада" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Файл">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Код типа" Type="int" Nullable="false" />
+    <Property Name="Номер пользователя" Type="int" Nullable="false" />
+    <Property Name="Дата создания" Type="datetime" Nullable="false" />
+    <Property Name="Расширение" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Данные" Type="varbinary(max)" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ФайлыСтатьи">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="int" Nullable="false" />
+    <Property Name="Код файла" Type="int" Nullable="false" />
+    <Property Name="Код статьи" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_Пользователь_Роль">
+    <End Role="Роль" Type="Self.Роль" Multiplicity="1" />
+    <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Роль">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="Пользователь">
+        <PropertyRef Name="Код роли" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_СодержимоеСклада_Склад">
+    <End Role="Склад" Type="Self.Склад" Multiplicity="1" />
+    <End Role="СодержимоеСклада" Type="Self.СодержимоеСклада" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Склад">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="СодержимоеСклада">
+        <PropertyRef Name="Код склада" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_СодержимоеСклада_Товар">
+    <End Role="Товар" Type="Self.Товар" Multiplicity="1" />
+    <End Role="СодержимоеСклада" Type="Self.СодержимоеСклада" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Товар">
+        <PropertyRef Name="Артикул" />
+      </Principal>
+      <Dependent Role="СодержимоеСклада">
+        <PropertyRef Name="Артикул товара" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_СписокСкладов_Проект">
+    <End Role="Проект" Type="Self.Проект" Multiplicity="1" />
+    <End Role="СписокСкладов" Type="Self.СписокСкладов" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Проект">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="СписокСкладов">
+        <PropertyRef Name="Код проекта" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_СписокСкладов_Склад">
+    <End Role="Склад" Type="Self.Склад" Multiplicity="1" />
+    <End Role="СписокСкладов" Type="Self.СписокСкладов" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Склад">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="СписокСкладов">
+        <PropertyRef Name="Код склада" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_СписокФайлов_Проект">
+    <End Role="Проект" Type="Self.Проект" Multiplicity="1" />
+    <End Role="СписокФайлов" Type="Self.СписокФайлов" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Проект">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="СписокФайлов">
+        <PropertyRef Name="Код проекта" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_СписокФайлов_Файл">
+    <End Role="Файл" Type="Self.Файл" Multiplicity="1" />
+    <End Role="СписокФайлов" Type="Self.СписокФайлов" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Файл">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="СписокФайлов">
+        <PropertyRef Name="Код файла" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Статья_КатегорияСтатьи">
+    <End Role="КатегорияСтатьи" Type="Self.КатегорияСтатьи" Multiplicity="1" />
+    <End Role="Статья" Type="Self.Статья" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="КатегорияСтатьи">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="Статья">
+        <PropertyRef Name="Код категории" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Статья_Пользователь">
+    <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="1" />
+    <End Role="Статья" Type="Self.Статья" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Пользователь">
+        <PropertyRef Name="Номер" />
+      </Principal>
+      <Dependent Role="Статья">
+        <PropertyRef Name="Номер пользователя" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Товар_КатегорияТовара">
+    <End Role="КатегорияТовара" Type="Self.КатегорияТовара" Multiplicity="1" />
+    <End Role="Товар" Type="Self.Товар" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="КатегорияТовара">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="Товар">
+        <PropertyRef Name="Код категории" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Товар_Материал">
+    <End Role="Материал" Type="Self.Материал" Multiplicity="1" />
+    <End Role="Товар" Type="Self.Товар" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Материал">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="Товар">
+        <PropertyRef Name="Код материала" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Товар_Поставщик">
+    <End Role="Поставщик" Type="Self.Поставщик" Multiplicity="1" />
+    <End Role="Товар" Type="Self.Товар" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Поставщик">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="Товар">
+        <PropertyRef Name="Код поставщика" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_УчастникиПроекта_Пользователь">
+    <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="1" />
+    <End Role="УчастникиПроекта" Type="Self.УчастникиПроекта" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Пользователь">
+        <PropertyRef Name="Номер" />
+      </Principal>
+      <Dependent Role="УчастникиПроекта">
+        <PropertyRef Name="Номер пользователя" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_УчастникиПроекта_Проект">
+    <End Role="Проект" Type="Self.Проект" Multiplicity="1" />
+    <End Role="УчастникиПроекта" Type="Self.УчастникиПроекта" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Проект">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="УчастникиПроекта">
+        <PropertyRef Name="Код проекта" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_УчастникиСклада_Пользователь">
+    <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="1" />
+    <End Role="УчастникиСклада" Type="Self.УчастникиСклада" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Пользователь">
+        <PropertyRef Name="Номер" />
+      </Principal>
+      <Dependent Role="УчастникиСклада">
+        <PropertyRef Name="Номер пользователя" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_УчастникиСклада_Склад">
+    <End Role="Склад" Type="Self.Склад" Multiplicity="1" />
+    <End Role="УчастникиСклада" Type="Self.УчастникиСклада" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Склад">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="УчастникиСклада">
+        <PropertyRef Name="Код склада" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Файл_Пользователь">
+    <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="1" />
+    <End Role="Файл" Type="Self.Файл" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Пользователь">
+        <PropertyRef Name="Номер" />
+      </Principal>
+      <Dependent Role="Файл">
+        <PropertyRef Name="Номер пользователя" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Файл_ТипФайла">
+    <End Role="ТипФайла" Type="Self.ТипФайла" Multiplicity="1" />
+    <End Role="Файл" Type="Self.Файл" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ТипФайла">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="Файл">
+        <PropertyRef Name="Код типа" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ФайлыСтатьи_Статья">
+    <End Role="Статья" Type="Self.Статья" Multiplicity="1" />
+    <End Role="ФайлыСтатьи" Type="Self.ФайлыСтатьи" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Статья">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="ФайлыСтатьи">
+        <PropertyRef Name="Код статьи" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ФайлыСтатьи_Файл">
+    <End Role="Файл" Type="Self.Файл" Multiplicity="1" />
+    <End Role="ФайлыСтатьи" Type="Self.ФайлыСтатьи" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Файл">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="ФайлыСтатьи">
+        <PropertyRef Name="Код файла" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+  <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="version" Type="int" Mode="In" />
+    <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+  </Function>
+  <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="version" Type="int" Mode="In" />
+    <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+  </Function>
+  <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <EntityContainer Name="Хранилище CivilEngineersToolsModelContainer">
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="КатегорияСтатьи" EntityType="Self.КатегорияСтатьи" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="КатегорияТовара" EntityType="Self.КатегорияТовара" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Материал" EntityType="Self.Материал" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Пользователь" EntityType="Self.Пользователь" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Поставщик" EntityType="Self.Поставщик" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Проект" EntityType="Self.Проект" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Роль" EntityType="Self.Роль" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Склад" EntityType="Self.Склад" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="СодержимоеСклада" EntityType="Self.СодержимоеСклада" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="СписокСкладов" EntityType="Self.СписокСкладов" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="СписокФайлов" EntityType="Self.СписокФайлов" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Статья" EntityType="Self.Статья" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ТипФайла" EntityType="Self.ТипФайла" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Товар" EntityType="Self.Товар" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="УчастникиПроекта" EntityType="Self.УчастникиПроекта" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="УчастникиСклада" EntityType="Self.УчастникиСклада" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Файл" EntityType="Self.Файл" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ФайлыСтатьи" EntityType="Self.ФайлыСтатьи" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Пользователь_Роль" Association="Self.FK_Пользователь_Роль">
+      <End Role="Роль" EntitySet="Роль" />
+      <End Role="Пользователь" EntitySet="Пользователь" />
+    </AssociationSet>
+    <AssociationSet Name="FK_СодержимоеСклада_Склад" Association="Self.FK_СодержимоеСклада_Склад">
+      <End Role="Склад" EntitySet="Склад" />
+      <End Role="СодержимоеСклада" EntitySet="СодержимоеСклада" />
+    </AssociationSet>
+    <AssociationSet Name="FK_СодержимоеСклада_Товар" Association="Self.FK_СодержимоеСклада_Товар">
+      <End Role="Товар" EntitySet="Товар" />
+      <End Role="СодержимоеСклада" EntitySet="СодержимоеСклада" />
+    </AssociationSet>
+    <AssociationSet Name="FK_СписокСкладов_Проект" Association="Self.FK_СписокСкладов_Проект">
+      <End Role="Проект" EntitySet="Проект" />
+      <End Role="СписокСкладов" EntitySet="СписокСкладов" />
+    </AssociationSet>
+    <AssociationSet Name="FK_СписокСкладов_Склад" Association="Self.FK_СписокСкладов_Склад">
+      <End Role="Склад" EntitySet="Склад" />
+      <End Role="СписокСкладов" EntitySet="СписокСкладов" />
+    </AssociationSet>
+    <AssociationSet Name="FK_СписокФайлов_Проект" Association="Self.FK_СписокФайлов_Проект">
+      <End Role="Проект" EntitySet="Проект" />
+      <End Role="СписокФайлов" EntitySet="СписокФайлов" />
+    </AssociationSet>
+    <AssociationSet Name="FK_СписокФайлов_Файл" Association="Self.FK_СписокФайлов_Файл">
+      <End Role="Файл" EntitySet="Файл" />
+      <End Role="СписокФайлов" EntitySet="СписокФайлов" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Статья_КатегорияСтатьи" Association="Self.FK_Статья_КатегорияСтатьи">
+      <End Role="КатегорияСтатьи" EntitySet="КатегорияСтатьи" />
+      <End Role="Статья" EntitySet="Статья" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Статья_Пользователь" Association="Self.FK_Статья_Пользователь">
+      <End Role="Пользователь" EntitySet="Пользователь" />
+      <End Role="Статья" EntitySet="Статья" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Товар_КатегорияТовара" Association="Self.FK_Товар_КатегорияТовара">
+      <End Role="КатегорияТовара" EntitySet="КатегорияТовара" />
+      <End Role="Товар" EntitySet="Товар" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Товар_Материал" Association="Self.FK_Товар_Материал">
+      <End Role="Материал" EntitySet="Материал" />
+      <End Role="Товар" EntitySet="Товар" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Товар_Поставщик" Association="Self.FK_Товар_Поставщик">
+      <End Role="Поставщик" EntitySet="Поставщик" />
+      <End Role="Товар" EntitySet="Товар" />
+    </AssociationSet>
+    <AssociationSet Name="FK_УчастникиПроекта_Пользователь" Association="Self.FK_УчастникиПроекта_Пользователь">
+      <End Role="Пользователь" EntitySet="Пользователь" />
+      <End Role="УчастникиПроекта" EntitySet="УчастникиПроекта" />
+    </AssociationSet>
+    <AssociationSet Name="FK_УчастникиПроекта_Проект" Association="Self.FK_УчастникиПроекта_Проект">
+      <End Role="Проект" EntitySet="Проект" />
+      <End Role="УчастникиПроекта" EntitySet="УчастникиПроекта" />
+    </AssociationSet>
+    <AssociationSet Name="FK_УчастникиСклада_Пользователь" Association="Self.FK_УчастникиСклада_Пользователь">
+      <End Role="Пользователь" EntitySet="Пользователь" />
+      <End Role="УчастникиСклада" EntitySet="УчастникиСклада" />
+    </AssociationSet>
+    <AssociationSet Name="FK_УчастникиСклада_Склад" Association="Self.FK_УчастникиСклада_Склад">
+      <End Role="Склад" EntitySet="Склад" />
+      <End Role="УчастникиСклада" EntitySet="УчастникиСклада" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Файл_Пользователь" Association="Self.FK_Файл_Пользователь">
+      <End Role="Пользователь" EntitySet="Пользователь" />
+      <End Role="Файл" EntitySet="Файл" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Файл_ТипФайла" Association="Self.FK_Файл_ТипФайла">
+      <End Role="ТипФайла" EntitySet="ТипФайла" />
+      <End Role="Файл" EntitySet="Файл" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ФайлыСтатьи_Статья" Association="Self.FK_ФайлыСтатьи_Статья">
+      <End Role="Статья" EntitySet="Статья" />
+      <End Role="ФайлыСтатьи" EntitySet="ФайлыСтатьи" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ФайлыСтатьи_Файл" Association="Self.FK_ФайлыСтатьи_Файл">
+      <End Role="Файл" EntitySet="Файл" />
+      <End Role="ФайлыСтатьи" EntitySet="ФайлыСтатьи" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

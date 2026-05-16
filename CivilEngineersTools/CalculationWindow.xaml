@@ -1,0 +1,75 @@
+﻿<Window x:Class="CivilEngineersTools.CalculationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Расчетный модуль" Height="700" Width="1100"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левое меню категорий -->
+        <Border Grid.Column="0" Background="#F5F5F5" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,20">
+                    <TextBlock Text="КАТЕГОРИИ РАСЧЕТОВ" Foreground="#3E4041" FontSize="12" 
+                               FontWeight="Bold" Margin="15,0,15,15"/>
+
+                    <Button x:Name="btnGeometric" Content="Геометрические расчеты" 
+                            Style="{StaticResource CalcMenuButtonStyle}" Click="BtnGeometric_Click"/>
+                    <Button x:Name="btnConstructive" Content="Конструктивные расчеты" 
+                            Style="{StaticResource CalcMenuButtonStyle}" Click="BtnConstructive_Click"/>
+                    <Button x:Name="btnThermal" Content="Теплотехнические расчеты" 
+                            Style="{StaticResource CalcMenuButtonStyle}" Click="BtnThermal_Click"/>
+                    <Button x:Name="btnHydraulic" Content="Гидравлические расчеты" 
+                            Style="{StaticResource CalcMenuButtonStyle}" Click="BtnHydraulic_Click"/>
+                    <Button x:Name="btnVentilation" Content="Вентиляция" 
+                            Style="{StaticResource CalcMenuButtonStyle}" Click="BtnVentilation_Click"/>
+                    <Button x:Name="btnElectric" Content="Электрика" 
+                            Style="{StaticResource CalcMenuButtonStyle}" Click="BtnElectric_Click"/>
+                    <Button x:Name="btnGas" Content="Газоснабжение" 
+                            Style="{StaticResource CalcMenuButtonStyle}" Click="BtnGas_Click"/>
+                    <Button x:Name="btnGeotech" Content="Геотехнические расчеты" 
+                            Style="{StaticResource CalcMenuButtonStyle}" Click="BtnGeotech_Click"/>
+                    <Button x:Name="btnConversion" Content="Конвертационные расчеты" 
+                            Style="{StaticResource CalcMenuButtonStyle}" Click="BtnConversion_Click"/>
+                    <Button x:Name="btnAuxiliary" Content="Вспомогательные расчеты" 
+                            Style="{StaticResource CalcMenuButtonStyle}" Click="BtnAuxiliary_Click"/>
+
+                    <Button x:Name="btnBack" Content="← Назад" 
+                            Background="#3E4041" Foreground="White" BorderThickness="0"
+                            Height="35" Margin="15,30,15,15" Cursor="Hand" Click="BtnBack_Click"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Правая область - список расчетов -->
+        <Border Grid.Column="1" Background="#FFFFFF">
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="txtCategoryTitle" Text="Геометрические расчеты" 
+                           FontSize="18" FontWeight="Bold" Foreground="#3E4041" Margin="0,0,0,20"/>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="itemsCalculations">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding Name}" 
+                                        Style="{StaticResource CalcItemButtonStyle}"
+                                        Click="CalculationItem_Click"
+                                        Tag="{Binding Id}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

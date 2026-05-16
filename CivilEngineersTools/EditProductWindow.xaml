@@ -1,0 +1,83 @@
+﻿<Window x:Class="CivilEngineersTools.EditProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование товара" Height="639" Width="500"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Информация о товаре" FontSize="16" FontWeight="Bold" 
+                   Foreground="#3E4041" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock Text="Артикул" Foreground="#3E4041" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtArticle" Height="35" 
+                     BorderBrush="#3E4041" BorderThickness="1"
+                     Padding="10" IsEnabled="False"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="Название *" Foreground="#3E4041" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtName" Height="35" 
+                     BorderBrush="#3E4041" BorderThickness="1"
+                     Padding="10"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,0,0,10">
+            <TextBlock Text="Цена *" Foreground="#3E4041" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtPrice" Height="35" 
+                     BorderBrush="#3E4041" BorderThickness="1"
+                     Padding="10" Text="0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Margin="0,0,0,10">
+            <TextBlock Text="Вес (г)" Foreground="#3E4041" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtWeight" Height="35" 
+                     BorderBrush="#3E4041" BorderThickness="1"
+                     Padding="10" Text="0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Margin="0,0,0,10">
+            <TextBlock Text="Категория *" Foreground="#3E4041" Margin="0,0,0,5"/>
+            <ComboBox x:Name="cmbCategory" Height="35" 
+                      BorderBrush="#3E4041" BorderThickness="1"
+                      Padding="10" DisplayMemberPath="Название"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="6" Margin="0,0,0,10">
+            <TextBlock Text="Поставщик *" Foreground="#3E4041" Margin="0,0,0,5"/>
+            <ComboBox x:Name="cmbSupplier" Height="35" 
+                      BorderBrush="#3E4041" BorderThickness="1"
+                      Padding="10" DisplayMemberPath="Название"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="7" Margin="0,0,0,15">
+            <TextBlock Text="Материал *" Foreground="#3E4041" Margin="0,0,0,5"/>
+            <ComboBox x:Name="cmbMaterial" Height="35" 
+                      BorderBrush="#3E4041" BorderThickness="1"
+                      Padding="10" DisplayMemberPath="Название"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Сохранить" Width="100" Height="35"
+                    Background="#EB6E03" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnSave_Click" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Width="100" Height="35"
+                    Background="#3E4041" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

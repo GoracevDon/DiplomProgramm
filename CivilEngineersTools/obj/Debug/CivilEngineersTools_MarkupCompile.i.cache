@@ -1,0 +1,20 @@
+﻿CivilEngineersTools
+
+
+winexe
+C#
+.cs
+D:\Диплом\Прототипы\Прототип 6\CivilEngineersTools\CivilEngineersTools\obj\Debug\
+CivilEngineersTools
+none
+false
+DEBUG;TRACE
+D:\Диплом\Прототипы\Прототип 6\CivilEngineersTools\CivilEngineersTools\App.xaml
+54-1556216986
+5-1002579436
+103-1225767471
+24-1499765736
+AboutWindow.xaml;AddEditWorkWindow.xaml;AddFileWindow.xaml;AddProductToWarehouseWindow.xaml;AddProjectMemberWindow.xaml;AddSimpleEntityWindow.xaml;AddUserToWarehouseWindow.xaml;AddWarehouseWindow.xaml;AddWorkWindow.xaml;AdminPanelWindow.xaml;ArticleFilesWindow.xaml;ArticleViewWindow.xaml;CalculationInputWindow.xaml;CalculationWindow.xaml;CalendarWindow.xaml;CatalogWindow.xaml;CreateProjectWindow.xaml;EditArticleWindow.xaml;EditFileNameWindow.xaml;EditProductWindow.xaml;EditUserWindow.xaml;EstimatePreviewWindow.xaml;EstimateWindow.xaml;ExcelEditorWindow.xaml;ExportFormatWindow.xaml;FileManagerWindow.xaml;HelpWindow.xaml;ImageViewerWindow.xaml;JoinProjectWindow.xaml;LoginWindow.xaml;MainWindow.xaml;NeedCalculationWindow.xaml;NeedToOrderWindow.xaml;NormsWindow.xaml;NSBWindow.xaml;ProfileWindow.xaml;ProjectFilesWindow.xaml;ProjectMembersWindow.xaml;ProjectWarehousesWindow.xaml;ProjectWindow.xaml;PurchasePlanWindow.xaml;RegisterWindow.xaml;ScheduleWindow.xaml;SelectArticleFileWindow.xaml;SelectFileWindow.xaml;SelectProjectFileWindow.xaml;SelectProjectWarehouseWindow.xaml;SettingsWindow.xaml;TextEditorWindow.xaml;WarehouseContentWindow.xaml;WarehouseMembersWindow.xaml;WarehouseWindow.xaml;WorkListWindow.xaml;WORWindow.xaml;
+
+True
+

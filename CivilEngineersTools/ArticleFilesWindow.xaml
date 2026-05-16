@@ -1,0 +1,49 @@
+﻿<Window x:Class="CivilEngineersTools.ArticleFilesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Файлы статьи" Height="450" Width="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF"
+        MinHeight="400" MinWidth="500">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="txtTitle" Text="Файлы статьи" FontSize="16" FontWeight="Bold" 
+                   Foreground="#3E4041" Margin="0,0,0,15"/>
+
+        <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#E0E0E0" 
+                BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,0,0,15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Прикрепить файл" Width="120" Height="30"
+                        Background="#EB6E03" Foreground="White" BorderThickness="0"
+                        Cursor="Hand" Click="BtnAddFile_Click" Margin="0,0,10,0"/>
+                <Button x:Name="btnRemoveFile" Content="Открепить" Width="100" Height="30"
+                        Background="#3E4041" Foreground="White" BorderThickness="0"
+                        Cursor="Hand" Click="BtnRemoveFile_Click" IsEnabled="False"/>
+            </StackPanel>
+        </Border>
+
+        <DataGrid x:Name="dgFiles" Grid.Row="2" AutoGenerateColumns="False"
+                  CanUserAddRows="False" SelectionChanged="DgFiles_SelectionChanged"
+                  BorderBrush="#E0E0E0" BorderThickness="1" RowHeight="35">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Width="200" Binding="{Binding Файл.Название}"/>
+                <DataGridTextColumn Header="Тип" Width="100" Binding="{Binding Файл.ТипФайла.Название}"/>
+                <DataGridTextColumn Header="Расширение" Width="80" Binding="{Binding Файл.Расширение}"/>
+                <DataGridTextColumn Header="Дата добавления" Width="130" Binding="{Binding Файл.Дата_создания, StringFormat=dd.MM.yyyy HH:mm}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+            <Button Content="Закрыть" Width="100" Height="35"
+                    Background="#3E4041" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnClose_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

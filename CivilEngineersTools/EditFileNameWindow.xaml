@@ -1,0 +1,32 @@
+﻿<Window x:Class="CivilEngineersTools.EditFileNameWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование названия" Height="216" Width="400"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Введите новое название файла:" FontSize="14" 
+                   Foreground="#3E4041" Margin="0,0,0,15"/>
+
+        <TextBox x:Name="txtFileName" Grid.Row="1" Height="35" 
+                 BorderBrush="#3E4041" BorderThickness="1"
+                 Padding="10" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Сохранить" Width="80" Height="30"
+                    Background="#EB6E03" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnOk_Click" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Width="80" Height="30"
+                    Background="#3E4041" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

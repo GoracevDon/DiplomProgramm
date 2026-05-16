@@ -1,0 +1,52 @@
+﻿<Window x:Class="CivilEngineersTools.SelectFileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Выберите файл" Height="400" Width="500"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Документы в базе данных:" FontSize="14" 
+                   FontWeight="Bold" Foreground="#3E4041" Margin="0,0,0,15"/>
+
+        <ListBox x:Name="lstFiles" Grid.Row="1" 
+                 BorderBrush="#E0E0E0" BorderThickness="1"
+                 SelectionChanged="LstFiles_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Padding="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="📄" FontSize="16" Margin="0,0,10,0"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding Название}" FontWeight="Bold" Foreground="#3E4041"/>
+                                <TextBlock Text="{Binding Дата_создания, StringFormat=dd.MM.yyyy HH:mm}" 
+                                           FontSize="11" Foreground="#888"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Открыть" Width="80" Height="30"
+                    Background="#EB6E03" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnOk_Click" Margin="0,0,10,0"
+                    IsEnabled="False" x:Name="btnOk"/>
+            <Button Content="Отмена" Width="80" Height="30"
+                    Background="#3E4041" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

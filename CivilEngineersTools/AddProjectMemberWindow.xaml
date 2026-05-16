@@ -1,0 +1,55 @@
+﻿<Window x:Class="CivilEngineersTools.AddProjectMemberWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление участника" Height="467" Width="500"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Добавить пользователя в проект" FontSize="16" FontWeight="Bold" 
+                   Foreground="#3E4041" Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,15">
+            <TextBlock Text="Поиск пользователя" Foreground="#3E4041" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtSearch" Height="30" Padding="10" TextChanged="TxtSearch_TextChanged"/>
+        </StackPanel>
+
+        <ListBox x:Name="lstUsers" Grid.Row="2" BorderBrush="#E0E0E0" BorderThickness="1"
+                 SelectionChanged="LstUsers_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Фамилия}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Имя}" FontSize="11" Foreground="#888"/>
+                            <TextBlock Text="{Binding Номер}" FontSize="11" Foreground="#888"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="3" Margin="0,15,0,15">
+            <TextBlock Text="Уровень доступа (1-4)" Foreground="#3E4041" Margin="0,0,0,5"/>
+            <Slider x:Name="sliderAccess" Minimum="1" Maximum="4" Value="2" TickFrequency="1" TickPlacement="BottomRight"/>
+            <TextBlock x:Name="txtAccessValue" Text="Уровень: 5" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="btnAdd" Content="Добавить" Width="100" Height="35"
+                    Background="#EB6E03" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnAdd_Click" IsEnabled="False" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Width="100" Height="35"
+                    Background="#3E4041" Foreground="White" BorderThickness="0"
+                    Cursor="Hand" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
